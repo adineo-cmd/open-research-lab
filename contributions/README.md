@@ -11,7 +11,7 @@ only on access.
 | --- | --- | --- | --- |
 | `lefttosolve.com` | yes (API + site) | **No** — Lean 4 proofs/statements/reductions only; our artifacts are CP-SAT certificates and bounds | No valid submission exists |
 | `unsolved.org` | **No** — connection times out from this machine; no science platform found at that domain by search | unknown | No |
-| `unsolvedscience.org` (likely intended "Unsolved Science") | yes | Yes — "Suggest a problem" for open problems missing from its catalog | **Blocked**: GitHub issue creation denied (403) for both available credentials |
+| `unsolvedscience.org` (confirmed intended site) | yes | Yes — "Suggest a problem" for open problems missing from its catalog | **Blocked**: GitHub issue creation denied (403) for both available credentials. Exact remedies: `BLOCKERS-ACTION-REQUIRED.md` |
 | `unsolvedcatalog.org` ("UNSOLVED: a catalog of what nobody knows") | yes | Curated by one maintainer; no open contribution route for partial results | No |
 
 ## Why nothing was posted to lefttosolve.com
@@ -46,7 +46,11 @@ See `lefttosolve-assessment.md` for the full target text and the exact paths.
 
 The site's catalog has a "Suggest a problem" issue template requiring a clear,
 falsifiable statement, an authoritative source, and a verification tier. Two
-draft proposals were written (`unsolved-science-proposal-*.md`). Both the
+Three draft proposals were written (`unsolved-science-proposal-*.md`):
+A385403 a(14), Erdős #112 k(4,4), and the open Gaia high-PM candidate
+follow-up (the astronomy track has an *open* observational question, not a
+solved science result, so it is proposed as a problem with recorded partial
+progress — no discovery is claimed). Both the
 `gh` CLI (authenticated as `adineo-cmd`) and the GitHub MCP credential
 (also `adineo-cmd`) returned **403 Resource not accessible by personal access
 token** when creating an issue in `Okidoki9903/unsolved-science`. This is a
@@ -54,13 +58,11 @@ token-scope boundary, not a content rejection; no alternate route was tried.
 
 ## What the owner can do next
 
-1. Grant issue-create scope on `Okidoki9903/unsolved-science` (or file the two
-   drafts manually), and confirm that `unsolvedscience.org` is the intended
-   site rather than the unreachable `unsolved.org`.
-2. If a Left to Solve contribution is wanted, approve the Lean setup
-   (~10 GB download, public pull requests under `adineo-cmd`) and name a
-   target. The realistic first target is a *known-result formalization*, not
-   one of these open problems.
+See `BLOCKERS-ACTION-REQUIRED.md` for exact steps. In short: grant
+Issues:write scope on `Okidoki9903/unsolved-science`, add `adineo-cmd` as a
+collaborator, or file the three drafts manually. The owner has already
+approved the Lean setup, which is in progress; every accepted proof becomes a
+public pull request credited to `adineo-cmd`.
 
 ## Integrity note
 
