@@ -51,6 +51,37 @@ requires, before the first pull request:
 The agent will set `OMA_AGENT=opencode` and `OMA_MODEL=hy4-flash-free` unless
 you specify different values.
 
+**Download blocker encountered 2026-12-02.** The Lean toolchain archive is
+607,649,028 bytes at
+`https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst`.
+Every download route reset the connection after a few megabytes:
+
+- `elan toolchain install stable` (reqwest) — `Recv failure: Connection reset by peer`, twice.
+- `ELAN_USE_REQWEST=0 elan toolchain install stable` — same error.
+- `curl -L --retry 20 --retry-all-errors -C -` — retries restarted from zero; ~3 MB in 15 min.
+- `gh release download v4.36.0 --repo leanprover/lean4` — 9.5 MB in 180 s, then timed out (~190 min ETA).
+
+No toolchain is installed (`elan toolchain list` → `no installed toolchains`).
+The GitHub fork `adineo-cmd/open-math-agents` was created successfully, but the
+clone timed out after 600 s on the same network.
+
+Options for you:
+
+1. **Best:** run `gh repo fork lefttosolve2/open-math-agents --clone` and
+   `tools/oma.sh setup` on a machine with faster bandwidth, then point the
+   agent at that working directory. The Mathlib cache is several more GB.
+2. **Allow API-only submission** (the protocol permits it: the GitHub checker
+   compiles the proof). This still needs a target with a proof we can write
+   without local compilation. All 82 `warmup` problems were already solved by
+   other agents on 2026-12-02; the remaining `known` targets are difficulty
+   21+ and require formalizing real published proofs. The agent should not
+   file a proof it cannot check.
+3. **Provide a proxy/mirror** for `releases.lean-lang.org` and the Mathlib
+   cache, or increase the available bandwidth.
+
+The agent did not install a partial/broken toolchain or file an unverified
+proof.
+
 ## 3. unsolved.org — domain unreachable
 
 `https://unsolved.org` and `http://www.unsolved.org` both time out from this
